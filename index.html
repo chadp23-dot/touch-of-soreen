@@ -164,7 +164,7 @@
         border-bottom: 1px solid var(--line);
         padding: 22px 0;
       }
-      .stat { flex: 1 1 200px; padding: 0 14px; }
+      .stat { flex: 1 1 200px; padding: 0 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
       .stat .num {
         font-family: "Anton", "Archivo", sans-serif;
         font-size: clamp(2.6rem, 7vw, 4rem);
@@ -291,6 +291,9 @@
         box-shadow: var(--shadow-card);
         padding-bottom: 22px;
         position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
       }
       .card a.zoom { display: block; }
       .card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -307,8 +310,8 @@
         border-radius: 6px;
         box-shadow: var(--shadow-card);
       }
-      .card h3 { font-size: 1.4rem; margin: 18px 14px 0; }
-      .card .scent { color: var(--ink-soft); font-size: 0.98rem; margin: 8px 16px 0; }
+      .card h3 { font-size: 1.4rem; margin: auto 14px 0; padding-top: 18px; }
+      .card .scent { color: var(--ink-soft); font-size: 0.98rem; margin: 8px 16px auto; }
 
       .math-line {
         font-family: "Anton", "Archivo", sans-serif;
@@ -333,6 +336,12 @@
         border: 1px solid var(--line);
         border-radius: 10px;
         padding: 18px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        height: 100%;
       }
       .roster-item .rname {
         font-family: "Anton", "Archivo", sans-serif;
@@ -430,7 +439,25 @@
         margin-top: 18px;
       }
 
-      
+      .to-top {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 90;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: var(--accent-deep);
+        color: var(--btn-ink);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 900;
+        line-height: 1;
+        box-shadow: var(--shadow);
+      }
 
       /* Full screen image view, pure CSS target fallback */
       .fullview {
@@ -499,13 +526,7 @@
         html { scroll-behavior: auto; }
         .btn { transition: none; }
       }
-    .sig-backtop{position:fixed; right:0; top:50%; transform:translateY(-50%); z-index:55; background:#7c4a12; color:#fffaf0; text-decoration:none; font-weight:800; writing-mode:vertical-rl; font-family:"Barlow Condensed",sans-serif; letter-spacing:.08em; text-transform:uppercase; font-size:14px; padding:14px 6px; border-radius:10px 0 0 10px; box-shadow:-3px 4px 14px rgba(7,30,66,.35); display:inline-flex; align-items:center; justify-content:center; width:30px; min-height:104px;}
-.sig-backtop:hover{background:#633b0e;}
-.sig-booknow{position:fixed; left:0; top:50%; transform:translateY(-50%); z-index:55; background:#7c4a12; color:#fffaf0; text-decoration:none; font-weight:800; writing-mode:vertical-rl; font-family:"Barlow Condensed",sans-serif; letter-spacing:.08em; text-transform:uppercase; font-size:14px; padding:14px 6px; border-radius:0 10px 10px 0; box-shadow:3px 4px 14px rgba(7,30,66,.35); display:inline-flex; align-items:center; justify-content:center; width:30px; min-height:104px;}
-.sig-booknow:hover{background:#633b0e;}
-.sig-tab-arrow{flex:none; width:15px; height:15px; margin-top:7px;}.sig-backtop .sig-tab-arrow{margin-top:0;margin-bottom:7px;}
-@media (max-width:900px){ .sig-booknow,.sig-backtop{width:26px; font-size:12px; min-height:92px; padding:12px 4px;} }
-</style>
+    </style>
   </head>
   <body id="top">
 
@@ -852,7 +873,7 @@
       <p class="tagline">Self Care Is Sacred.</p>
     </footer>
 
-    
+    <a class="to-top" href="#top" aria-label="Back to top">↑</a>
 
     <!-- Full screen image views, shown by the CSS target rule with no JavaScript needed -->
     <div class="fullview" id="view-hero">
@@ -943,7 +964,5 @@
         });
       })();
     </script>
-  <a class="sig-booknow" href="#visit" aria-label="Book now, jump to the booking section">Book Now <svg class="sig-tab-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 14l7 7 7-7"/></svg></a>
-<a class="sig-backtop" href="#top" aria-label="Back to top"><svg class="sig-tab-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3"/><path d="M5 10l7-7 7 7"/></svg>Back To Top</a>
-</body>
+  </body>
 </html>
